@@ -29,6 +29,9 @@ using namespace marlin_server;
 using std::nullopt;
 using std::optional;
 
+extern void gui_lock();
+extern void gui_unlock();
+
 namespace marlin_client {
 
 LOG_COMPONENT_DEF(MarlinClient, logging::Severity::info);
@@ -138,7 +141,9 @@ static bool try_send_with_retries(Request &request) {
             return true;
         } else {
             // give marlin server time to process other requests
+            gui_unlock();
             osDelay(10);
+            gui_lock();
             retries_left--;
         }
     } while (retries_left > 0);
@@ -444,9 +449,13 @@ bool is_idle() {
 static bool receive_and_process_client_message(marlin_client_t *client, size_t milliseconds_to_wait) {
     ClientEvent client_event;
     ClientQueue &queue = marlin_client_queue[client->id];
+    gui_unlock();
     if (!queue.try_receive(client_event, milliseconds_to_wait)) {
+
+        gui_lock();
         return false;
     }
+    gui_lock();
 
     client->events |= make_mask(client_event.event);
     switch (client_event.event) {

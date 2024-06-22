@@ -57,6 +57,10 @@ public:
     /// @returns nullptr if there is no focused window or it is not a child
     window_t *get_focused_child_window();
 
+    window_t *get_child_dialog([[maybe_unused]] ChildDialogParam param) const override;
+
+
+
     bool IsChildFocused();
 
     void SetMenuTimeoutClose();

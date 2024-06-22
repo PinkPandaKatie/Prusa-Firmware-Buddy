@@ -243,6 +243,14 @@ void IRadioButton::draw_n_btns(size_t btn_count) {
     }
 }
 
+string_view_utf8 IRadioButton::GetText() const {
+    const size_t index = GetBtnIndex();
+    if (isIndexValid(index)) {
+        return _(get_response_text(responseFromIndex(index)));
+    }
+    return string_view_utf8();
+}
+
 IRadioButton::Layout IRadioButton::getNormalBtnRects(size_t btn_count) const {
     Layout ret;
     static_assert(sizeof(btn_count) <= GuiDefaults::MAX_DIALOG_BUTTON_COUNT, "Too many IRadioButtons to draw.");
@@ -329,7 +337,7 @@ void IRadioButton::validateBtnIndex() {
     }
 }
 
-bool IRadioButton::isIndexValid(int index) {
+bool IRadioButton::isIndexValid(int index) const {
     if (index < 0) {
         return false;
     }
