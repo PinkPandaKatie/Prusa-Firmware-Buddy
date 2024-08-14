@@ -2409,7 +2409,7 @@ static void _server_print_loop(void) {
         }
 #endif
 
-#if HAS_LOADCELL()
+#if 0 && HAS_LOADCELL()
         if (!server.print_is_serial) {
             // Reset Live-Adjust-Z value before every print
             probe_offset.z = 0;
