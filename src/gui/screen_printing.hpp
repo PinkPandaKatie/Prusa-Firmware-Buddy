@@ -112,7 +112,7 @@ class screen_printing_data_t : public ScreenPrintingModel {
         _count,
     };
 
-    static constexpr size_t rotation_time_s { 4 }; // time how often there should be a change between what's currently shown
+    static constexpr size_t rotation_time_s { 1 }; // time how often there should be a change between what's currently shown
     size_t valid_count { std::to_underlying(CurrentlyShowing::_count) }; // how many fields are currently valid
 
     CurrentlyShowing currently_showing { CurrentlyShowing::remaining_time }; // what item is currently shown
