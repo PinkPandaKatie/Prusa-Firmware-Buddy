@@ -2133,7 +2133,7 @@ bool Planner::buffer_segment(const MachinePosXYZE &xyze, const feedRate_t fr_mm_
     int32_t(LROUND(xyze.e * settings.axis_msteps_per_mm[E_AXIS_N(tools.extruder)]))
   };
 
-#if HAS_CEILING_CLEARANCE()
+#if HAS_CEILING_CLEARANCE() && 0
   // BFW-7734 only check when a negative Z-move is planned - it's a workaround for ceiling check sometimes reporting false positives yet for unknown reasons
   if(target.z < position.z){
     // ! Important: call before checking for draining()
