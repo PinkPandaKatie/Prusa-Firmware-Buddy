@@ -71,6 +71,12 @@ void buddy::AutoRetract::mark_as_retracted(uint8_t hotend, bool retracted) {
 }
 
 void AutoRetract::maybe_retract_from_nozzle(const ProgressCallback &progress_callback) {
+#if HAS_MMU2()
+    if (config_store().mmu2_enabled.get()) {
+        return;
+    }
+#endif
+
     if (!can_perform_action()) {
         return;
     }
